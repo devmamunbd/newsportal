@@ -27,9 +27,14 @@ interface News {
   description: string;
 }
 
-const NewsDetailsPage = async ({ params }: NewsDetailsPageProps) => {
-  const news: News = await fetch(`https://news-api-next-js-one.vercel.app/api/news/${params.id}`).then((res) => res.json());
+// const NewsDetailsPage = async ({ params }: NewsDetailsPageProps) => {
+//     const response = await fetch(https://news-api-next-js-one.vercel.app/api/news/${params.id});
+//     const news: News = await response.json();
 
+
+const NewsDetailsPage = async ({ params }: NewsDetailsPageProps) => {
+    const response = await fetch(`https://news-api-next-js-one.vercel.app/api/news/${params.id}`);
+    const news: News = await response.json();
   if (!news) {
     return <p>News Not Found</p>;
   }
