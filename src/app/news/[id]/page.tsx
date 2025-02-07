@@ -2,9 +2,9 @@ import { NewsItem } from "@/types/news";
 import Image from "next/image";
 
 // Define your types properly for the params
-interface NewsDetailsPageProps {
-  params: { id: string };
-}
+// interface NewsDetailsPageProps {
+//   params: { id: string };
+// }
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -32,7 +32,7 @@ interface News {
 //     const news: News = await response.json();
 
 
-const NewsDetailsPage = async ({ params }: NewsDetailsPageProps) => {
+const NewsDetailsPage = async ({ params }: any) => {
     const response = await fetch(`https://news-api-next-js-one.vercel.app/api/news/${params.id}`);
     const news: News = await response.json();
   if (!news) {
